@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>BACII Grading System</title>
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            text-align: center; 
+            margin-top: 100px; 
+            background-color: #f4f4f9; 
+        }
+        .container { 
+            max-width: 500px; 
+            margin: auto; 
+            padding: 30px; 
+            background: white; 
+            border-radius: 8px; 
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1); 
+        }
+        h1 { color: #333; }
+        
+        /* This container forces buttons to sit side-by-side */
+        .button-group {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px; /* Adds space between the buttons */
+            margin-top: 25px;
+        }
+        
+        .btn { 
+            flex: 1; /* Makes both buttons equal width */
+            padding: 12px; 
+            background: #007bff; 
+            color: white; 
+            text-decoration: none; 
+            border-radius: 25px; 
+            font-weight: bold; 
+        }
+        .btn:hover { background: #0056b3; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>BACII Grading System</h1>
+        <p>Please click your major</p>
+        
+        <!-- Wrapped the buttons inside a flexbox container -->
+        <div class="button-group">
+            <a href="science.html" class="btn">Science Major</a>
+            <a href="social.html" class="btn">Social Science Major</a>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Social Science Major</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f4f9; display: flex; justify-content: center; margin-top: 30px; }
+        .card { background: white; padding: 25px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); width: 350px; text-align: center; }
+        input { width: 90%; padding: 10px; margin: 8px 0; border: 1px solid #ccc; border-radius: 20px; text-align: center; }
+        button { width: 95%; padding: 12px; background: #007bff; color: white; border: none; border-radius: 20px; cursor: pointer; font-size: 16px; margin-top: 10px; }
+        button:hover { background: #0056b3; }
+        #result { margin-top: 15px; font-weight: bold; font-size: 18px; color: #28a745; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>Welcome Student Social Science Major</h2>
+        <p>Please, enter your score</p>
+        <input type="number" id="khmer" placeholder="Khmer (0-125)" min="0" max="125">
+        <input type="number" id="math" placeholder="Math (0-75)" min="0" max="75">
+        <input type="number" id="environment" placeholder="Environment (0-50)" min="0" max="50">
+        <input type="number" id="history" placeholder="History (0-75)" min="0" max="75">
+        <input type="number" id="geography" placeholder="Geography (0-75)" min="0" max="75">
+        <input type="number" id="moral" placeholder="Moral-Civic (0-75)" min="0" max="75">
+        <input type="number" id="english" placeholder="English (0-50)" min="0" max="50">
+        <button onclick="calculateGrade()">Grade</button>
+        <div id="result"></div>
+        <p><a href="index.html">Back to Home</a></p>
+    </div>
+
+    <script>
+        function calculateGrade() {
+            let total = 
+                Number(document.getElementById('khmer').value) +
+                Number(document.getElementById('math').value) +
+                Number(document.getElementById('environment').value) +
+                Number(document.getElementById('history').value) +
+                Number(document.getElementById('geography').value) +
+                Number(document.getElementById('moral').value) +
+                Number(document.getElementById('english').value);
+            
+            let percentage = (total / 500) * 100;
+            let grade = "F";
+
+            if (percentage >= 90) grade = "A";
+            else if (percentage >= 80) grade = "B";
+            else if (percentage >= 70) grade = "C";
+            else if (percentage >= 60) grade = "D";
+            else if (percentage >= 50) grade = "E";
+
+            document.getElementById('result').innerText = `Total Score: ${total}/500 | Grade: ${grade}`;
+        }
+    </script>
+</body>
+</html>
